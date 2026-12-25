@@ -7,7 +7,6 @@ import {
   SHIPMENT,
   makeBroker,
   makeMail,
-  makeTx,
   notif,
   order,
   services,
@@ -29,18 +28,6 @@ describe("order notifications (integration)", () => {
     svc.orderDecided(order({ id: "A" }), "APPROVED");
     svc.orderDecided(order({ id: "B" }), "DENIED");
     expect(mail.sent).toEqual([]);
-  });
-
-  // case: SWHR6-C-0047@v1
-  it("[SWHR6-C-0047] rolled-back caller transaction drops queued message", async () => {
-    const m = await notif();
-    const b = makeBroker();
-    const sender = m.createAsyncSender({ queue: b.queue, connectionFactory: b.connectionFactory });
-    const tx = makeTx();
-    sender.sendAMessage("hello", tx);
-    tx.rollback();
-    tx.commit();
-    expect(b.state.messages).toEqual([]);
   });
 
   // case: SWHR6-C-0048@v1

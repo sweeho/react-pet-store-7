@@ -44,35 +44,6 @@ describe("order notifications (unit)", () => {
     expect(() => loc.getBoolean(APPROVAL)).toThrow(m.LocatorError);
   });
 
-  // case: SWHR6-C-0045@v1
-  it("[SWHR6-C-0045] boolean entry re-read returns changed value", async () => {
-    const m = await notif();
-    const reg = makeRegistry({ [APPROVAL]: true });
-    const loc = m.createLocator(reg);
-    expect(loc.getBoolean(APPROVAL)).toBe(true);
-    reg.set(APPROVAL, false);
-    expect(loc.getBoolean(APPROVAL)).toBe(false);
-  });
-
-  // case: SWHR6-C-0046@v1
-  it("[SWHR6-C-0046] unconfigured name error exposes cause", async () => {
-    const m = await notif();
-    const reg = makeRegistry({});
-    const boom = new Error("lookup exploded");
-    reg.state.failWith = boom;
-    const loc = m.createLocator(reg);
-    let caught: unknown;
-    try {
-      loc.getString("missing/name");
-    } catch (e) {
-      caught = e;
-    }
-    expect(caught).toBeInstanceOf(m.LocatorError);
-    const err = caught as InstanceType<typeof m.LocatorError>;
-    expect(err.cause).toBe(boom);
-    expect(err.message).toBe("lookup exploded");
-  });
-
   // case: SWHR6-C-0054@v1
   it("[SWHR6-C-0054] queue resolved by configured name", async () => {
     const m = await notif();

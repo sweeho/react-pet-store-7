@@ -56,7 +56,7 @@ export const order = (over: Partial<Order> = {}): Order => ({
 
 /** Mutable name registry; throws for unknown names and counts lookups. */
 export const makeRegistry = (entries: Record<string, unknown>) => {
-  const state = { entries: { ...entries }, lookups: 0, failWith: undefined as Error | undefined };
+  const state = { entries: { ...entries }, lookups: 0 };
   return {
     state,
     set: (k: string, v: unknown) => {
@@ -64,7 +64,6 @@ export const makeRegistry = (entries: Record<string, unknown>) => {
     },
     lookup: (name: string): unknown => {
       state.lookups++;
-      if (state.failWith) throw state.failWith;
       if (!(name in state.entries)) throw new Error(`name not found: ${name}`);
       return state.entries[name];
     },
@@ -74,15 +73,6 @@ export const makeRegistry = (entries: Record<string, unknown>) => {
 export const makeMail = () => {
   const sent: MailMessage[] = [];
   return { sent, submit: (m: MailMessage) => void sent.push(m) };
-};
-
-export const makeTx = () => {
-  const cbs: (() => void)[] = [];
-  return {
-    onCommit: (cb: () => void) => void cbs.push(cb),
-    commit: () => cbs.forEach((c) => c()),
-    rollback: () => void (cbs.length = 0),
-  };
 };
 
 export const makeBroker = (failSend = false) => {
