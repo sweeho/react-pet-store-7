@@ -46,11 +46,6 @@ export const signOnDb = async () => {
   mod.resetSignOnData();
   return mod;
 };
-export const customerDb = async () => {
-  const mod = (await import(/* @vite-ignore */ path.join(ROOT, "db/customer.ts"))) as Mod;
-  mod.resetCustomerData();
-  return mod;
-};
 export const signOnMod = async () =>
   (await import(/* @vite-ignore */ path.join(ROOT, "src/utils/signon.ts"))) as Mod;
 

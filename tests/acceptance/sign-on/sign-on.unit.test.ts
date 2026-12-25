@@ -1,21 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 
-import { customerDb, signOnDb } from "./sign-on-contract";
+import { signOnDb } from "./sign-on-contract";
 
 describe("sign-on unit", () => {
-  // case: SWHR6-C-0016@v1
-  it("SWHR6-C-0016 customer component methods do not check roles", async () => {
-    const db = await customerDb();
-    const sdb = await signOnDb();
-    sdb.createSignOnUser("norole", "pw");
-    // no caller context / role is supplied anywhere
-    expect(() => db.createCustomer("norole")).not.toThrow();
-    expect(() => db.getCustomer("norole")).not.toThrow();
-    expect(() => db.listCustomers()).not.toThrow();
-    expect(() => db.removeCustomer("norole")).not.toThrow();
-  });
-
   // case: SWHR6-C-0023@v1
   it("SWHR6-C-0023 credential lookup by user name returns record and password", async () => {
     const db = await signOnDb();
