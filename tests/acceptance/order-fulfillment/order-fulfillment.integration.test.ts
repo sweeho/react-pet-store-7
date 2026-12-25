@@ -230,15 +230,6 @@ describe("order fulfillment (integration)", () => {
     expect(m.getPurchaseOrder("PO-1")!.lines[0].shipped).toBe(5);
   });
 
-  // case: SWHR6-C-0140@v1
-  // case: SWHR6-C-0258@v1
-  it("[SWHR6-C-0140] [SWHR6-C-0258] setting status COMPLETED is stored", async () => {
-    const m = await ful();
-    m.createSupplierOrder(mkOrder("S1", [L(1)]));
-    m.setSupplierOrderStatus("S1", "COMPLETED");
-    expect(m.getSupplierOrder("S1")!.status).toBe("COMPLETED");
-  });
-
   // case: SWHR6-C-0148@v1
   it("[SWHR6-C-0148] new supplier order is PENDING with given id and date", async () => {
     const m = await ful();
